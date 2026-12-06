@@ -4,7 +4,7 @@ set -uo pipefail
 
 HOST="${REMOTE_RAM_HOST:-frail_dev@joshs-mac-mini}"
 SOCKET="/tmp/sketchybar-remote-ram-%r@%h:%p"
-MAX_SECONDS=8
+MAX_SECONDS=20
 
 exec </dev/null 2>/dev/null
 
@@ -15,7 +15,7 @@ trap 'rm -f "$output"' EXIT
   -i "$HOME/.ssh/fraildev_newmac" \
   -o IdentitiesOnly=yes \
   -o BatchMode=yes \
-  -o ConnectTimeout=4 \
+  -o ConnectTimeout=15 \
   -o ServerAliveInterval=3 \
   -o ServerAliveCountMax=2 \
   -o StrictHostKeyChecking=accept-new \
